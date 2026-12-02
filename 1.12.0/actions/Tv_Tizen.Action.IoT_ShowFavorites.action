@@ -1,0 +1,27 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.IoT_ShowFavorites",
+  "type": "tidl",
+  "category": "Tizen.Action.IoT",
+  "description": "Opens the favorite smart-home devices screen",
+  "keyword": [
+    "iot",
+    "show",
+    "favorites"
+  ],
+  "allowedBackground": "false",
+  "autoDispose": "false",
+  "requiredPrivileges": [],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "properties": {}
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": "com.samsung.tv.SmartThingsApp"
+  }
+}
