@@ -1,0 +1,51 @@
+{
+  "typeName": "Tizen.Entity.ArtistVideo",
+  "description": "An artist video. Artists is whose video it is; Cast (inherited from Content) is who appears on screen. Cast/Director/Writer are filled only for ArtistVideoType official_music_video. Affinity is the user's like state (liked/disliked/unset)",
+  "base": "Tizen.Entity.Content",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "ArtistVideoType",
+      "Artists"
+    ],
+    "properties": {
+      "ArtistVideoType": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Form of the video: official_music_video, performance, dance_practice or fancam",
+        "enum": [
+          "official_music_video",
+          "performance",
+          "dance_practice",
+          "fancam"
+        ]
+      },
+      "Artists": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Names of the artists whose video it is, in the provider's order; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Affinity": {
+        "type": "string",
+        "x-summary": true,
+        "description": "User's like state; omit when the provider cannot tell. Set with Tv_Tizen.Action.Music_SetAffinity",
+        "enum": [
+          "liked",
+          "disliked",
+          "unset"
+        ]
+      },
+      "Album": {
+        "type": "Tizen.Entity.Album",
+        "description": "A music album with Title (from Playable), Artists, ReleaseDate, Affinity (liked/disliked/unset), TrackCount, Images and DeepLink. Pass one to Tv_Tizen.Action.Music_Play; find one with Tv_Tizen.Action.Music_SearchAlbum"
+      },
+      "Track": {
+        "type": "Tizen.Entity.Track",
+        "description": "A music track with Title (from Playable), Artists, Album, RunningTime, Genres, TrackNumber, File (empty when streamed), Affinity (liked/disliked/unset), Images and DeepLink. See PlaybackState for position"
+      }
+    }
+  }
+}

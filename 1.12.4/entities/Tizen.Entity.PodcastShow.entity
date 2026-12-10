@@ -1,0 +1,59 @@
+{
+  "typeName": "Tizen.Entity.PodcastShow",
+  "description": "A podcast show. Episodes: Tv_Tizen.Action.Music_GetPodcastEpisodes. Play via Tv_Tizen.Action.Music_Play; follow via Tv_Tizen.Action.Music_AddToLibrary, read back with PodcastQuery.InLibrary",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Genres",
+      "Images"
+    ],
+    "properties": {
+      "Publisher": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Name of the publisher or network behind the show"
+      },
+      "Synopsis": {
+        "type": "string",
+        "description": "The show's own blurb, distinct from an episode's Synopsis"
+      },
+      "Genres": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Podcast genres of the show, such as news or comedy; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "EpisodeCount": {
+        "type": "integer",
+        "description": "Total number of episodes the show has published"
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this item in the provider app, as the provider issues it; not for the agent to read out"
+      },
+      "ShowType": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Kind of show: podcast for a talk or audio show, fitness for a workout video show; omit when the provider cannot tell",
+        "enum": [
+          "podcast",
+          "fitness"
+        ]
+      },
+      "Level": {
+        "type": "string",
+        "description": "Difficulty level of a fitness show (ShowType fitness) as the provider labels it, such as Beginner; omit for a podcast show or when the show has none"
+      }
+    }
+  }
+}

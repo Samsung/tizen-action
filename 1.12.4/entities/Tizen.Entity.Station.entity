@@ -1,0 +1,40 @@
+{
+  "typeName": "Tizen.Entity.Station",
+  "description": "An endless stream from Seed (SeedType: artist/track/album/genre) and IsLive; Seed and SeedType are absent for a live stream with no seed. Start via Tv_Tizen.Action.Music_StartStation, not Tv_Tizen.Action.Music_Play. Cannot be seeked. Has no Affinity",
+  "base": "Tizen.Entity",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Name",
+      "IsLive"
+    ],
+    "properties": {
+      "Name": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Display name of the station as the provider shows it"
+      },
+      "Seed": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Artist, track, album or genre name the stream is generated from; omitted for a live stream"
+      },
+      "SeedType": {
+        "type": "string",
+        "x-summary": true,
+        "description": "What Seed names: artist, track, album or genre; omitted for a live stream with no seed",
+        "enum": [
+          "artist",
+          "track",
+          "album",
+          "genre"
+        ]
+      },
+      "IsLive": {
+        "type": "boolean",
+        "x-summary": true,
+        "description": "True for a live radio stream, false for a generated on-demand stream"
+      }
+    }
+  }
+}

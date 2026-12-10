@@ -1,0 +1,43 @@
+{
+  "typeName": "Tizen.Entity.UtteranceQuery",
+  "description": "Pass the sentence as-is - the provider parses it. Limit caps results. Set PlaybackMode only if audio/video was named. Origin: user spoke it, agent rewrote it, app supplied it",
+  "base": "Tizen.Entity",
+  "x-kind": "value",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Utterance"
+    ],
+    "properties": {
+      "Utterance": {
+        "type": "string",
+        "description": "The whole sentence exactly as received - the user's words, or an app's ready-made prompt - for the provider to parse itself; a rewrite keeps its shuffle, repeat, speed and audio/video words"
+      },
+      "Limit": {
+        "type": "integer",
+        "description": "Maximum number of results to return; the provider may clamp it and say so in Status.Reason"
+      },
+      "PlaybackMode": {
+        "type": "string",
+        "description": "audio or video, set only when the user explicitly named the form; otherwise leave empty for the provider to decide",
+        "enum": [
+          "audio",
+          "video"
+        ]
+      },
+      "Origin": {
+        "type": "string",
+        "description": "user when the sentence is the user's own words, agent when the agent rewrote or composed it, app when another app supplied the finished sentence and it is passed unchanged",
+        "enum": [
+          "user",
+          "agent",
+          "app"
+        ]
+      },
+      "Language": {
+        "type": "string",
+        "description": "Language the sentence is written in, as a BCP-47 tag such as en-US; omit when unknown rather than guess"
+      }
+    }
+  }
+}

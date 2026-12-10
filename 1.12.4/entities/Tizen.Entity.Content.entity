@@ -1,0 +1,143 @@
+{
+  "typeName": "Tizen.Entity.Content",
+  "description": "One video item - movie, episode, clip, artist_video, sports_event or other, from a local file, vod or live stream; movie and other have no subtype, the others map to Episode/Clip/ArtistVideo/SportsEvent; other is an item that is none of the listed kinds, such as a general user-uploaded video",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "ContentType",
+      "SourceType",
+      "Genres",
+      "Images",
+      "Cast",
+      "Director",
+      "Writer"
+    ],
+    "properties": {
+      "ContentType": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Kind of item: movie, episode, clip, artist_video, sports_event or other; no subtype for movie, other",
+        "enum": [
+          "movie",
+          "episode",
+          "clip",
+          "artist_video",
+          "sports_event",
+          "other"
+        ]
+      },
+      "SourceType": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Where it plays from: local file, vod on-demand stream, or live stream where seeking is blocked",
+        "enum": [
+          "local",
+          "vod",
+          "live"
+        ]
+      },
+      "File": {
+        "type": "Tizen.Entity.File",
+        "description": "A file on a storage medium, with Path, StorageType (internal/usb/network), Size and ModifiedDate. Carried by Track.File and Content.File, returned by GenAI actions and played on its own by Tv_Tizen.Action.Music_PlayFile and Tv_Tizen.Action.Video_PlayFile"
+      },
+      "RunningTime": {
+        "type": "integer",
+        "x-summary": true,
+        "description": "Running time in seconds; absent for live content"
+      },
+      "Genres": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Genres of the item, such as drama or comedy, or the sport for sports_event; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "AgeRating": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Age or content rating label, such as 15 or TV-MA, as the provider shows it"
+      },
+      "ReleaseDate": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Date of first release or air date, as YYYY or YYYY-MM-DD, such as 2019 or 2023-11-02"
+      },
+      "Score": {
+        "type": "number",
+        "x-summary": true,
+        "description": "Rating from 0.0 to 5.0, normalized across provider apps; absent when unrated"
+      },
+      "Synopsis": {
+        "type": "string",
+        "description": "Synopsis or blurb of the item as the provider shows it"
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "Cast": {
+        "type": "array",
+        "description": "Names of the cast members or hosts who appear, in the provider's order; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Director": {
+        "type": "array",
+        "description": "Names of the directors of the item; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Writer": {
+        "type": "array",
+        "description": "Names of the writers of the item; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Offer": {
+        "type": "Tizen.Entity.Offer",
+        "x-summary": true,
+        "description": "Commercial terms for one item: PriceType (free/subscription/rent/buy), Price, Currency - both empty on free and subscription. Filter via ContentQuery.PriceType"
+      },
+      "TmsId": {
+        "type": "string",
+        "description": "Gracenote TMS ID of the item; an identifier for matching, not for the agent to read out"
+      },
+      "ProgramId": {
+        "type": "string",
+        "description": "Program ID of the item, the same ID UMD uses; for matching, not for the agent to read out"
+      },
+      "ImdbId": {
+        "type": "string",
+        "description": "IMDb ID of the item; an identifier for matching, not for the agent to read out"
+      },
+      "BroadcastType": {
+        "type": "string",
+        "description": "real_live when the live item airs as it happens, replay when it is a replay; omit when unknown",
+        "enum": [
+          "real_live",
+          "replay"
+        ]
+      },
+      "StreamFormat": {
+        "type": "string",
+        "description": "Form of a live stream as the provider classifies it, channel or event; omit when unknown",
+        "enum": [
+          "channel",
+          "event"
+        ]
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this item in the provider app, as the provider issues it; not for the agent to read out"
+      }
+    }
+  }
+}

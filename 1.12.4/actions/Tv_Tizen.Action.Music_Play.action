@@ -1,0 +1,37 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Music_Play",
+  "type": "tidl",
+  "category": "Tizen.Action.Music",
+  "description": "Plays one Playable - Track, Album, Playlist, PodcastShow, PodcastEpisode, ArtistVideo, Concert, Audiobook, AudiobookChapter, Course, CourseLesson; a show resumes at its next unplayed episode, an Audiobook or Course at the chapter or lesson the user left off. Stations: Tv_Tizen.Action.Music_StartStation",
+  "keyword": [
+    "music",
+    "play"
+  ],
+  "operation": "execute",
+  "allowedBackground": "false",
+  "autoDispose": "false",
+  "requiredPrivileges": [
+    "http://tizen.org/privilege/mediacontroller.client"
+  ],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "item"
+    ],
+    "properties": {
+      "item": {
+        "base": "&Tizen.Entity.Playable",
+        "description": "Base of every playable item, carrying Title. A base(Playable) slot may omit TypeName - treat as untyped. Never Station or Artist"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": ""
+  }
+}

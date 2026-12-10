@@ -1,0 +1,29 @@
+{
+  "typeName": "Tizen.Entity.PlaybackContext",
+  "description": "Where the current item plays from: ContextType says playlist, album, artist or show, Title its name. Returned by Tv_Tizen.Action.Music_GetCurrent beside the item; absent when the provider cannot tell. For an AudiobookChapter or CourseLesson the context is absent and the parent is read from the item's Audiobook or Course field",
+  "base": "Tizen.Entity",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "ContextType"
+    ],
+    "properties": {
+      "ContextType": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Kind of source the current item plays from: playlist, album, artist or show (a PodcastShow)",
+        "enum": [
+          "playlist",
+          "album",
+          "artist",
+          "show"
+        ]
+      },
+      "Title": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Name of that source as the provider shows it, such as the playlist title; omit when unknown"
+      }
+    }
+  }
+}

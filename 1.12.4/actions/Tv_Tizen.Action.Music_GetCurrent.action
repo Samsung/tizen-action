@@ -1,0 +1,56 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Music_GetCurrent",
+  "type": "tidl",
+  "category": "Tizen.Action.Music",
+  "description": "Returns the selected music provider's Playable (Track, PodcastEpisode, ArtistVideo, Concert, AudiobookChapter or CourseLesson), PlaybackState, Station and the PlaybackContext it plays from; each is absent when that provider has no corresponding data",
+  "keyword": [
+    "music",
+    "get",
+    "current"
+  ],
+  "operation": "read",
+  "allowedBackground": "true",
+  "requiresRunning": true,
+  "autoDispose": "true",
+  "requiredPrivileges": [
+    "http://tizen.org/privilege/mediacontroller.client"
+  ],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "properties": {}
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "return"
+    ],
+    "properties": {
+      "return": {
+        "type": "Tizen.Entity.Status",
+        "description": "Result wrapper returned by every action, carrying Success (whether the action was carried out, not whether it found anything) and Reason (empty on ordinary success; otherwise a prefix plus text - noop/clamped/partial/defaulted when Success is true, rejected/invalid/unsupported/unavailable when it is false)"
+      },
+      "item": {
+        "base": "&Tizen.Entity.Playable",
+        "description": "Base of every playable item, carrying Title. A base(Playable) slot may omit TypeName - treat as untyped. Never Station or Artist"
+      },
+      "station": {
+        "type": "&Tizen.Entity.Station",
+        "description": "An endless stream from Seed (SeedType: artist/track/album/genre) and IsLive; Seed and SeedType are absent for a live stream with no seed. Start via Tv_Tizen.Action.Music_StartStation, not Tv_Tizen.Action.Music_Play. Cannot be seeked. Has no Affinity"
+      },
+      "state": {
+        "type": "Tizen.Entity.PlaybackState",
+        "description": "Read-only playback snapshot that never names the item - the sibling item says what plays. PlaybackMode is how it renders now, not its type. Change via PlaybackSetting"
+      },
+      "context": {
+        "type": "Tizen.Entity.PlaybackContext",
+        "description": "Where the current item plays from: ContextType says playlist, album, artist or show, Title its name. Returned by Tv_Tizen.Action.Music_GetCurrent beside the item; absent when the provider cannot tell. For an AudiobookChapter or CourseLesson the context is absent and the parent is read from the item's Audiobook or Course field"
+      }
+    }
+  },
+  "details": {
+    "appid": ""
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Browser_UpdatePageList",
+  "type": "tidl",
+  "category": "Tizen.Action.Browser",
+  "description": "Save the current page to bookmarks or remove a bookmark; runs only while the browser is open on screen, so after Browser_SearchPageList ran in the background, open the browser before removing; Save needs Page.Title as the bookmark name and returns the created item with its Id; Remove names the bookmark by the Id that Save returned or that Browser_SearchPageList returned for Query.Category bookmark; the returned item is absent when Operation is remove",
+  "keyword": [
+    "browser",
+    "update",
+    "page",
+    "list"
+  ],
+  "operation": "delete",
+  "allowedBackground": "false",
+  "requiresRunning": true,
+  "autoDispose": "false",
+  "requiredPrivileges": [],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "Tizen.Entity.PageListCommand"
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "return"
+    ],
+    "properties": {
+      "return": {
+        "type": "Tizen.Entity.Status",
+        "description": "Result wrapper returned by every action, carrying Success (whether the action was carried out, not whether it found anything) and Reason (empty on ordinary success; otherwise a prefix plus text - noop/clamped/partial/defaulted when Success is true, rejected/invalid/unsupported/unavailable when it is false)"
+      },
+      "result": {
+        "type": "Tizen.Entity.PageListItem",
+        "description": "An entry of a browser page list: List (bookmark/history/mostvisited/featured), the Page, Date (save or visit date depending on List), and VisitCount, populated only for history"
+      }
+    }
+  },
+  "details": {
+    "appid": "org.tizen.next-browser"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "typeName": "Tizen.Entity.PodcastEpisode",
+  "description": "A podcast episode. ResumePosition (seconds) is set only while PlayState is in_progress. Play via Tv_Tizen.Action.Music_Play",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Images",
+      "Cast"
+    ],
+    "properties": {
+      "Show": {
+        "type": "Tizen.Entity.PodcastShow",
+        "x-summary": true,
+        "description": "A podcast show. Episodes: Tv_Tizen.Action.Music_GetPodcastEpisodes. Play via Tv_Tizen.Action.Music_Play; follow via Tv_Tizen.Action.Music_AddToLibrary, read back with PodcastQuery.InLibrary"
+      },
+      "Synopsis": {
+        "type": "string",
+        "description": "Show notes or blurb of this episode, distinct from the show's own Synopsis"
+      },
+      "ReleaseDate": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Date the episode was published, as YYYY-MM-DD; omit when the full date is not known"
+      },
+      "RunningTime": {
+        "type": "integer",
+        "x-summary": true,
+        "description": "Total running time of the episode in seconds"
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "PlayState": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Listening progress: unplayed, in_progress or played; omit when the provider cannot tell",
+        "enum": [
+          "unplayed",
+          "in_progress",
+          "played"
+        ]
+      },
+      "ResumePosition": {
+        "type": "integer",
+        "description": "Seconds into the episode to resume from; set only while PlayState is in_progress, omitted otherwise"
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this item in the provider app, as the provider issues it; not for the agent to read out"
+      },
+      "Explicit": {
+        "type": "boolean",
+        "x-summary": true,
+        "description": "True when the provider marks the episode as explicit content; omit when the provider gives no such mark"
+      },
+      "Cast": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Names of the hosts, guests or instructors who appear in the episode; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

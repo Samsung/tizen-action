@@ -1,0 +1,42 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Music_AddToPlaylist",
+  "type": "tidl",
+  "category": "Tizen.Action.Music",
+  "description": "Adds one Playable item - Track, PodcastEpisode, ArtistVideo, Concert, AudiobookChapter or CourseLesson - to a user Playlist. Takes both since there are many playlists. Permanent; use Tv_Tizen.Action.Music_AddToQueue for temporary order",
+  "keyword": [
+    "music",
+    "add",
+    "to",
+    "playlist"
+  ],
+  "operation": "write",
+  "allowedBackground": "true",
+  "autoDispose": "true",
+  "requiredPrivileges": [],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "item",
+      "playlist"
+    ],
+    "properties": {
+      "item": {
+        "base": "&Tizen.Entity.Playable",
+        "description": "Base of every playable item, carrying Title. A base(Playable) slot may omit TypeName - treat as untyped. Never Station or Artist"
+      },
+      "playlist": {
+        "type": "&Tizen.Entity.Playlist",
+        "description": "A user-created or curated set of items with Title (from Playable), Owner, Affinity (liked/disliked/unset), TrackCount and Images. Items: Tv_Tizen.Action.Music_GetPlaylistTracks; distinct from Queue, the now-playing order"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": ""
+  }
+}

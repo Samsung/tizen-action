@@ -1,0 +1,43 @@
+{
+  "typeName": "Tizen.Entity.Playlist",
+  "description": "A user-created or curated set of items with Title (from Playable), Owner, Affinity (liked/disliked/unset), TrackCount and Images. Items: Tv_Tizen.Action.Music_GetPlaylistTracks; distinct from Queue, the now-playing order",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Images"
+    ],
+    "properties": {
+      "Owner": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Name of the user or curator who owns the playlist"
+      },
+      "Affinity": {
+        "type": "string",
+        "x-summary": true,
+        "description": "User's like state; omit when the provider cannot tell. Set with Tv_Tizen.Action.Music_SetAffinity",
+        "enum": [
+          "liked",
+          "disliked",
+          "unset"
+        ]
+      },
+      "TrackCount": {
+        "type": "integer",
+        "description": "Number of items the playlist currently holds"
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this item in the provider app, as the provider issues it; not for the agent to read out"
+      }
+    }
+  }
+}
