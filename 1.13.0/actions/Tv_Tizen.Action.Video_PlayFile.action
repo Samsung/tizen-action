@@ -1,0 +1,39 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Video_PlayFile",
+  "type": "tidl",
+  "category": "Tizen.Action.Video",
+  "description": "Plays the single video file at File.Path in the video player, with StorageType picking the medium; Status reports whether playback started. Takes no search result, unlike Tv_Tizen.Action.Video_Play, which plays a Playable the app already knows",
+  "keyword": [
+    "video",
+    "play",
+    "file"
+  ],
+  "operation": "execute",
+  "allowedBackground": "false",
+  "autoDispose": "false",
+  "requiredPrivileges": [
+    "http://tizen.org/privilege/mediastorage",
+    "http://tizen.org/privilege/externalstorage"
+  ],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "target"
+    ],
+    "properties": {
+      "target": {
+        "type": "Tizen.Entity.File",
+        "description": "A file on a storage medium, with Path, StorageType (internal/usb/network), Size and ModifiedDate. Carried by Track.File and Content.File, returned by GenAI actions and played on its own by Tv_Tizen.Action.Music_PlayFile and Tv_Tizen.Action.Video_PlayFile"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": "org.tizen.mycontent-video-player-tv"
+  }
+}

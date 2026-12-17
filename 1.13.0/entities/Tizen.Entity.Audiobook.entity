@@ -1,0 +1,38 @@
+{
+  "typeName": "Tizen.Entity.Audiobook",
+  "description": "A whole audiobook: Title is the book, Authors who wrote it. One chapter is AudiobookChapter. Play via Tv_Tizen.Action.Music_Play",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Authors",
+      "Images"
+    ],
+    "properties": {
+      "Authors": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Names of the book's authors as the provider shows them; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "RunningTime": {
+        "type": "integer",
+        "x-summary": true,
+        "description": "Total running time of the whole book in seconds"
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this item in the provider app, as the provider issues it; not for the agent to read out"
+      }
+    }
+  }
+}

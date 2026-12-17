@@ -1,0 +1,52 @@
+{
+  "typeName": "Tizen.Entity.Album",
+  "description": "A music album with Title (from Playable), Artists, ReleaseDate, Affinity (liked/disliked/unset), TrackCount, Images and DeepLink. Pass one to Tv_Tizen.Action.Music_Play; find one with Tv_Tizen.Action.Music_SearchAlbum",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Artists",
+      "Images"
+    ],
+    "properties": {
+      "Artists": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Names of the album's artists in the provider's order; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "ReleaseDate": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Date the album is or was released, as YYYY-MM-DD such as 2024-05-17; omit when the full date is not known"
+      },
+      "Affinity": {
+        "type": "string",
+        "x-summary": true,
+        "description": "User's like state; omit when the provider cannot tell. Set with Tv_Tizen.Action.Music_SetAffinity",
+        "enum": [
+          "liked",
+          "disliked",
+          "unset"
+        ]
+      },
+      "TrackCount": {
+        "type": "integer",
+        "description": "Number of tracks the album contains, as reported by the provider"
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this item in the provider app, as the provider issues it; not for the agent to read out"
+      }
+    }
+  }
+}

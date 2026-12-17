@@ -1,0 +1,58 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Discovery_GetViewData",
+  "type": "tidl",
+  "category": "Tizen.Action.Discovery",
+  "agentVisible": false,
+  "description": "Get the foreground app's DiscoveryViewData, a JSON document of search results and recommendations for an intent and param, shown in the companion view; absent when nothing matches",
+  "keyword": [
+    "discovery",
+    "view data",
+    "search",
+    "recommendation"
+  ],
+  "operation": "search",
+  "allowedBackground": "false",
+  "requiresRunning": true,
+  "requiresVisible": true,
+  "autoDispose": "false",
+  "requiredPrivileges": [],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "intent",
+      "param"
+    ],
+    "properties": {
+      "intent": {
+        "type": "string",
+        "description": "Request type the Discovery Agent split from the utterance, such as a find request"
+      },
+      "param": {
+        "type": "string",
+        "description": "Request content split from the utterance, such as action movie or music for a rainy day"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "return"
+    ],
+    "properties": {
+      "return": {
+        "type": "Tizen.Entity.Status",
+        "description": "Result wrapper returned by every action, carrying Success (whether the action was carried out, not whether it found anything) and Reason (empty on ordinary success; otherwise a prefix plus text - noop/clamped/partial/defaulted when Success is true, rejected/invalid/unsupported/unavailable when it is false)"
+      },
+      "result": {
+        "type": "Tizen.Entity.DiscoveryViewData",
+        "description": "Search results and recommendations from the foreground app for the companion view; Json holds view_data with reasoning_text and content_groups of top_pick_for_you and more_to_enjoy items"
+      }
+    }
+  },
+  "details": {
+    "appid": ""
+  }
+}

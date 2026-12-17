@@ -1,0 +1,46 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Music_SetAffinity",
+  "type": "tidl",
+  "category": "Tizen.Action.Music",
+  "description": "Sets affinity (liked, disliked, unset) on one Track, Album, Playlist or ArtistVideo; rejects Station, PodcastShow, PodcastEpisode, Concert, Audiobook, AudiobookChapter, Course, CourseLesson. Neither saves to the library nor starts playback",
+  "keyword": [
+    "music",
+    "set",
+    "affinity"
+  ],
+  "operation": "write",
+  "allowedBackground": "true",
+  "autoDispose": "true",
+  "requiredPrivileges": [],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "item",
+      "affinity"
+    ],
+    "properties": {
+      "item": {
+        "base": "&Tizen.Entity.Playable",
+        "description": "Base of every playable item, carrying Title. A base(Playable) slot may omit TypeName - treat as untyped. Never Station or Artist"
+      },
+      "affinity": {
+        "type": "string",
+        "description": "Like state to set on the item: liked, disliked, or unset to clear an earlier rating",
+        "enum": [
+          "liked",
+          "disliked",
+          "unset"
+        ]
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": ""
+  }
+}

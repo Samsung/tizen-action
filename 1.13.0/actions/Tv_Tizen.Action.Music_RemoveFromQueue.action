@@ -1,0 +1,40 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Music_RemoveFromQueue",
+  "type": "tidl",
+  "category": "Tizen.Action.Music",
+  "description": "Removes one Playable - Track, PodcastEpisode, ArtistVideo, Concert, AudiobookChapter or CourseLesson - from the Queue; rejects Album, Playlist, PodcastShow, Audiobook and Course. Fails with Reason if no playback session is alive. Saved playlist is untouched",
+  "keyword": [
+    "music",
+    "remove",
+    "from",
+    "queue"
+  ],
+  "operation": "execute",
+  "allowedBackground": "true",
+  "requiresRunning": true,
+  "autoDispose": "true",
+  "requiredPrivileges": [
+    "http://tizen.org/privilege/mediacontroller.client"
+  ],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "item"
+    ],
+    "properties": {
+      "item": {
+        "base": "&Tizen.Entity.Playable",
+        "description": "Base of every playable item, carrying Title. A base(Playable) slot may omit TypeName - treat as untyped. Never Station or Artist"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": ""
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "typeName": "Tizen.Entity.Series",
+  "description": "A whole show; counts only - episodes via Tv_Tizen.Action.Video_GetSeriesEpisodes. A reference carries Title and ReleaseDate only; read Director, counts and the rest with Tv_Tizen.Action.Video_GetDetails. Director is the show's lead director, not an Episode's own Content.Director. Play via Tv_Tizen.Action.Video_Play",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Cast",
+      "Director",
+      "Writer",
+      "Genres",
+      "Images"
+    ],
+    "properties": {
+      "Cast": {
+        "type": "array",
+        "description": "Names of the show's main cast members or hosts, in the provider's order; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Director": {
+        "type": "array",
+        "description": "Names of the show's lead directors across its run; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Writer": {
+        "type": "array",
+        "description": "Names of the writers credited on the show; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Genres": {
+        "type": "array",
+        "description": "Genres of the show, such as drama, comedy or documentary; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "AgeRating": {
+        "type": "string",
+        "description": "Age or content rating label of the show, such as 15 or TV-MA"
+      },
+      "ReleaseDate": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Date the show first aired or premiered, as YYYY or YYYY-MM-DD, such as 2019 or 2019-11-12"
+      },
+      "Score": {
+        "type": "number",
+        "description": "Rating from 0.0 to 5.0, normalized across provider apps; absent when unrated"
+      },
+      "Synopsis": {
+        "type": "string",
+        "description": "Synopsis of the show as a whole, as the provider shows it"
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "Offer": {
+        "type": "Tizen.Entity.Offer",
+        "description": "Commercial terms for one item: PriceType (free/subscription/rent/buy), Price, Currency - both empty on free and subscription. Filter via ContentQuery.PriceType"
+      },
+      "SeasonCount": {
+        "type": "integer",
+        "description": "Number of seasons; the episodes come from Tv_Tizen.Action.Video_GetSeriesEpisodes"
+      },
+      "EpisodeCount": {
+        "type": "integer",
+        "description": "Total number of episodes across all seasons, a count only"
+      },
+      "TmsId": {
+        "type": "string",
+        "description": "Gracenote TMS ID of the show; an identifier for matching, not for the agent to read out"
+      },
+      "ProgramId": {
+        "type": "string",
+        "description": "Program ID of the show, the same ID UMD uses; for matching, not for the agent to read out"
+      },
+      "ImdbId": {
+        "type": "string",
+        "description": "IMDb ID of the show; an identifier for matching, not for the agent to read out"
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this show in the provider app, as the provider issues it; not for the agent to read out"
+      }
+    }
+  }
+}

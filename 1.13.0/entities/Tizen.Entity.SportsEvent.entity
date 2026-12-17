@@ -1,0 +1,66 @@
+{
+  "typeName": "Tizen.Entity.SportsEvent",
+  "description": "A sports match with League, HomeTeam, AwayTeam, StartTime and Venue when known. Usually carries SourceType live, which blocks seeking; the ContentQuery League and Team filters exist for this type only",
+  "base": "Tizen.Entity.Content",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Players"
+    ],
+    "properties": {
+      "League": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Name of the league or competition, such as NBA or Premier League; omitted when there is none"
+      },
+      "HomeTeam": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Name of the home team, as a plain string; absent when the event has no home and away sides"
+      },
+      "AwayTeam": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Name of the away team, as a plain string; absent when the event has no home and away sides"
+      },
+      "StartTime": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Scheduled start, as an RFC 3339 datetime with UTC offset, or as YYYY-MM-DD such as 2019-11-19 when only the date is known; omitted when unknown"
+      },
+      "Venue": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Name of the stadium or arena where the match is played"
+      },
+      "EndTime": {
+        "type": "string",
+        "description": "Scheduled end of the event, as an RFC 3339 datetime with UTC offset; omit when unknown"
+      },
+      "RealtimeScore": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Current score as one line of text, such as TeamA 3: TeamB 2; omit when unknown"
+      },
+      "Players": {
+        "type": "array",
+        "description": "Names of the players in the event, in the provider's order; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "LeagueSynopsis": {
+        "type": "string",
+        "description": "Synopsis of the league or competition, as the provider shows it"
+      },
+      "SeasonTitle": {
+        "type": "string",
+        "description": "Title of the season the event belongs to, such as 2026-27 NFL Regular Season; omit when unknown"
+      },
+      "SeasonSynopsis": {
+        "type": "string",
+        "description": "Synopsis of the season the event belongs to, as the provider shows it"
+      }
+    }
+  }
+}

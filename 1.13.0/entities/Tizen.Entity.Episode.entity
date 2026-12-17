@@ -1,0 +1,34 @@
+{
+  "typeName": "Tizen.Entity.Episode",
+  "description": "One installment of a show: parent Series, SeasonNumber and EpisodeNumber when known. Returned when a request names a specific episode. Get a show's full list via Tv_Tizen.Action.Video_GetSeriesEpisodes",
+  "base": "Tizen.Entity.Content",
+  "dataSchema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "Series": {
+        "type": "Tizen.Entity.Series",
+        "x-summary": true,
+        "description": "A whole show; counts only - episodes via Tv_Tizen.Action.Video_GetSeriesEpisodes. A reference carries Title and ReleaseDate only; read Director, counts and the rest with Tv_Tizen.Action.Video_GetDetails. Director is the show's lead director, not an Episode's own Content.Director. Play via Tv_Tizen.Action.Video_Play"
+      },
+      "SeasonNumber": {
+        "type": "integer",
+        "x-summary": true,
+        "description": "Number of the season the episode belongs to, starting at 1; absent when the item has no season number"
+      },
+      "EpisodeNumber": {
+        "type": "integer",
+        "x-summary": true,
+        "description": "Position of the episode within its season, starting at 1; absent when the item has no episode number"
+      },
+      "SeasonTitle": {
+        "type": "string",
+        "description": "Title of the season the episode belongs to, such as The Mandalorian season 1; omit when unknown"
+      },
+      "SeasonSynopsis": {
+        "type": "string",
+        "description": "Synopsis of the season the episode belongs to, as the provider shows it"
+      }
+    }
+  }
+}

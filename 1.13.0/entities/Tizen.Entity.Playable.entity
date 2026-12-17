@@ -1,0 +1,18 @@
+{
+  "typeName": "Tizen.Entity.Playable",
+  "description": "Base of every playable item, carrying Title. A base(Playable) slot may omit TypeName - treat as untyped. Never Station or Artist",
+  "base": "Tizen.Entity",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Title"
+    ],
+    "properties": {
+      "Title": {
+        "type": "string",
+        "x-summary": true,
+        "description": "Display title of the playable item as the provider shows it"
+      }
+    }
+  }
+}

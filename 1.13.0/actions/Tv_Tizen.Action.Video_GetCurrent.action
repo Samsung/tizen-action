@@ -1,0 +1,49 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Video_GetCurrent",
+  "type": "tidl",
+  "category": "Tizen.Action.Video",
+  "description": "Returns Content and PlaybackState from the selected video provider already visible on screen; each is absent when that provider has no corresponding data",
+  "keyword": [
+    "video",
+    "get",
+    "current"
+  ],
+  "operation": "read",
+  "allowedBackground": "false",
+  "requiresRunning": true,
+  "requiresVisible": true,
+  "autoDispose": "false",
+  "requiredPrivileges": [
+    "http://tizen.org/privilege/mediacontroller.client"
+  ],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "properties": {}
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "return"
+    ],
+    "properties": {
+      "return": {
+        "type": "Tizen.Entity.Status",
+        "description": "Result wrapper returned by every action, carrying Success (whether the action was carried out, not whether it found anything) and Reason (empty on ordinary success; otherwise a prefix plus text - noop/clamped/partial/defaulted when Success is true, rejected/invalid/unsupported/unavailable when it is false)"
+      },
+      "item": {
+        "base": "&Tizen.Entity.Content",
+        "description": "One video item - movie, episode, clip, artist_video, sports_event or other, from a local file, vod or live stream; movie and other have no subtype, the others map to Episode/Clip/ArtistVideo/SportsEvent; other is an item that is none of the listed kinds, such as a general user-uploaded video"
+      },
+      "state": {
+        "type": "Tizen.Entity.PlaybackState",
+        "description": "Read-only playback snapshot that never names the item - the sibling item says what plays. PlaybackMode is how it renders now, not its type. Change via PlaybackSetting"
+      }
+    }
+  },
+  "details": {
+    "appid": ""
+  }
+}

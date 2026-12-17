@@ -1,0 +1,17 @@
+{
+  "typeName": "Tizen.Entity.DiscoveryViewData",
+  "description": "Search results and recommendations from the foreground app for the companion view; Json holds view_data with reasoning_text and content_groups of top_pick_for_you and more_to_enjoy items",
+  "x-kind": "value",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Json"
+    ],
+    "properties": {
+      "Json": {
+        "type": "string",
+        "description": "View data document as a JSON string with view_data holding reasoning_text and content_groups"
+      }
+    }
+  }
+}

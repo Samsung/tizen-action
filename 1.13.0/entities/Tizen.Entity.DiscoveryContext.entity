@@ -1,0 +1,17 @@
+{
+  "typeName": "Tizen.Entity.DiscoveryContext",
+  "description": "Context of the content playing in the foreground app; Json holds content_type and screen_context_info, whose fields depend on content_type",
+  "x-kind": "value",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Json"
+    ],
+    "properties": {
+      "Json": {
+        "type": "string",
+        "description": "Screen context document as a JSON string with content_type and screen_context_info"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Browser_ControlTab",
+  "type": "tidl",
+  "category": "Tizen.Action.Browser",
+  "description": "Create (optionally secret), switch to, or close a tab; all three return the resulting Tab along with Status, absent when closing the last tab leaves none. Creating a secret tab switches the browser to secret mode and closes the regular tabs. Page.Url follows the same rule as Browser_OpenPage: only http or https, any other scheme is refused with rejected:",
+  "keyword": [
+    "browser",
+    "control",
+    "tab"
+  ],
+  "operation": "execute",
+  "allowedBackground": "false",
+  "requiresRunning": true,
+  "autoDispose": "false",
+  "requiredPrivileges": [],
+  "requiresConfirmation": true,
+  "confirmationText": "Change this browser tab?",
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "Tizen.Entity.TabCommand"
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "return"
+    ],
+    "properties": {
+      "return": {
+        "type": "Tizen.Entity.Status",
+        "description": "Result wrapper returned by every action, carrying Success (whether the action was carried out, not whether it found anything) and Reason (empty on ordinary success; otherwise a prefix plus text - noop/clamped/partial/defaulted when Success is true, rejected/invalid/unsupported/unavailable when it is false)"
+      },
+      "result": {
+        "type": "Tizen.Entity.Tab",
+        "description": "An open browser tab: the Page it shows, its Ordinal in the tab strip, Focused for the tab in front, and Secret. Url and Title are read from the composed WebPageInfo"
+      }
+    }
+  },
+  "details": {
+    "appid": "org.tizen.next-browser"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.IoT_RunScene",
+  "type": "tidl",
+  "category": "Tizen.Action.IoT",
+  "description": "Runs an IoTScene, applying every device command it holds",
+  "keyword": [
+    "iot",
+    "run",
+    "scene"
+  ],
+  "operation": "execute",
+  "allowedBackground": "true",
+  "autoDispose": "true",
+  "requiredPrivileges": [],
+  "requiresConfirmation": true,
+  "confirmationText": "Run this scene?",
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "&Tizen.Entity.IoTScene"
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": "com.samsung.tizen.smartthings-client"
+  }
+}

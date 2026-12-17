@@ -1,0 +1,31 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Video_SetState",
+  "type": "tidl",
+  "category": "Tizen.Action.Video",
+  "description": "Applies shuffle, repeat and speed from PlaybackSetting. Omitted fields stay unchanged; never starts or resumes playback. Play/pause/seek: Tv_Tizen.Action.Video_Control. Identify the target app first; if playback state is needed, use that app's Video_GetCurrent if it provides it",
+  "keyword": [
+    "video",
+    "set",
+    "state"
+  ],
+  "operation": "execute",
+  "allowedBackground": "false",
+  "requiresRunning": true,
+  "requiresVisible": true,
+  "autoDispose": "false",
+  "requiredPrivileges": [
+    "http://tizen.org/privilege/mediacontroller.client"
+  ],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "Tizen.Entity.PlaybackSetting"
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": ""
+  }
+}

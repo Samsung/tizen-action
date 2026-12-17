@@ -1,0 +1,67 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.IoT_GetDeviceCapabilityStatuses",
+  "type": "tidl",
+  "category": "Tizen.Action.IoT",
+  "description": "Fetches the latest capability status readings for a specific lightweight device. Readings of an offline device keep their last value; check the Device Health from Tv_Tizen.Action.IoT_GetDevices and each Timestamp, which some readings lack, before reporting a value as current",
+  "keyword": [
+    "iot",
+    "get",
+    "device",
+    "capability",
+    "statuses"
+  ],
+  "operation": "read",
+  "allowedBackground": "true",
+  "autoDispose": "true",
+  "requiredPrivileges": [],
+  "requiresConfirmation": true,
+  "confirmationText": "Check this device's status?",
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "Device"
+    ],
+    "properties": {
+      "Device": {
+        "type": "&Tizen.Entity.Device",
+        "description": "A lightweight smart-home device carrying Name, Location, Room, Health state, and DeviceCategory. Identity is tracked via inherited Id"
+      },
+      "Capabilities": {
+        "type": "array",
+        "description": "SmartThings capabilities to return readings for, such as switch, airConditionerMode and thermostatCoolingSetpoint; empty returns every capability, which can be hundreds of readings on a large appliance",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Component": {
+        "type": "string",
+        "description": "SmartThings component to return readings for, main for a single-component device; empty returns every component"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "return",
+      "result"
+    ],
+    "properties": {
+      "return": {
+        "type": "Tizen.Entity.Status",
+        "description": "Result wrapper returned by every action, carrying Success (whether the action was carried out, not whether it found anything) and Reason (empty on ordinary success; otherwise a prefix plus text - noop/clamped/partial/defaulted when Success is true, rejected/invalid/unsupported/unavailable when it is false)"
+      },
+      "result": {
+        "type": "array",
+        "description": "One capability reading: Component, Capability, Attribute, Value, Unit, and Timestamp",
+        "items": {
+          "type": "Tizen.Entity.DeviceCapabilityStatus"
+        }
+      }
+    }
+  },
+  "details": {
+    "appid": "com.samsung.tizen.smartthings-client"
+  }
+}

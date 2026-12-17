@@ -1,0 +1,26 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Browser_Search",
+  "type": "tidl",
+  "category": "Tizen.Action.Browser",
+  "description": "Searches the web for Query.Keyword with the default engine and shows the results page; returns Status only, and fails with an invalid: Reason when Keyword is empty. Category, Limit and Id are not used",
+  "keyword": [
+    "browser",
+    "search"
+  ],
+  "operation": "execute",
+  "allowedBackground": "false",
+  "autoDispose": "false",
+  "requiredPrivileges": [],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "Tizen.Entity.Query"
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": "org.tizen.next-browser"
+  }
+}

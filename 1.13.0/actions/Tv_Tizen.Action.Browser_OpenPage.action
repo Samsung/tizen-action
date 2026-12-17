@@ -1,0 +1,33 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Browser_OpenPage",
+  "type": "tidl",
+  "category": "Tizen.Action.Browser",
+  "description": "Open a web page in the browser; also opens a saved list item by passing its Page; Url must be http or https (a Url without a scheme is opened as http), and any other scheme such as file or javascript is refused by policy with rejected:; Success means the browser started opening the page, not that it loaded, so a host that does not exist still succeeds",
+  "keyword": [
+    "browser",
+    "open",
+    "page",
+    "web",
+    "website",
+    "url",
+    "open website",
+    "open url"
+  ],
+  "operation": "execute",
+  "allowedBackground": "false",
+  "autoDispose": "false",
+  "requiredPrivileges": [],
+  "requiresConfirmation": true,
+  "confirmationText": "Open this page in the browser?",
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "Tizen.Entity.WebPageInfo"
+  },
+  "outputSchema": {
+    "type": "Tizen.Entity.Status"
+  },
+  "details": {
+    "appid": "org.tizen.next-browser"
+  }
+}

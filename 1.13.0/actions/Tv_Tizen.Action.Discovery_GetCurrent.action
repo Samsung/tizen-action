@@ -1,0 +1,46 @@
+{
+  "version": "v2",
+  "name": "Tv_Tizen.Action.Discovery_GetCurrent",
+  "type": "tidl",
+  "category": "Tizen.Action.Discovery",
+  "agentVisible": false,
+  "description": "Get the foreground app's DiscoveryContext, a JSON document with the type and metadata of the content playing now; absent when nothing is playing",
+  "keyword": [
+    "discovery",
+    "screen",
+    "context",
+    "current",
+    "playing"
+  ],
+  "operation": "read",
+  "allowedBackground": "false",
+  "requiresRunning": true,
+  "requiresVisible": true,
+  "autoDispose": "false",
+  "requiredPrivileges": [],
+  "requiresConfirmation": false,
+  "providerPrivilegeLevel": "public",
+  "inputSchema": {
+    "type": "object",
+    "properties": {}
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "return"
+    ],
+    "properties": {
+      "return": {
+        "type": "Tizen.Entity.Status",
+        "description": "Result wrapper returned by every action, carrying Success (whether the action was carried out, not whether it found anything) and Reason (empty on ordinary success; otherwise a prefix plus text - noop/clamped/partial/defaulted when Success is true, rejected/invalid/unsupported/unavailable when it is false)"
+      },
+      "result": {
+        "type": "Tizen.Entity.DiscoveryContext",
+        "description": "Context of the content playing in the foreground app; Json holds content_type and screen_context_info, whose fields depend on content_type"
+      }
+    }
+  },
+  "details": {
+    "appid": ""
+  }
+}

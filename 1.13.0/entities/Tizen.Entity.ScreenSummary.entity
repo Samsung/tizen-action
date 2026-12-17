@@ -1,0 +1,17 @@
+{
+  "typeName": "Tizen.Entity.ScreenSummary",
+  "description": "A short plain-text summary of what the app's current screen shows",
+  "base": "Tizen.Entity",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Summary"
+    ],
+    "properties": {
+      "Summary": {
+        "type": "string",
+        "description": "Fixed English text set by the app on scene change, unchanged while the scene stays, stating what the screen is for and what kinds of widgets it shows, such as 'Live channel list with channel cards and a program guide'"
+      }
+    }
+  }
+}

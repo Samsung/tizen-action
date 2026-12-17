@@ -1,0 +1,85 @@
+{
+  "typeName": "Tizen.Entity.Track",
+  "description": "A music track with Title (from Playable), Artists, Album, RunningTime, Genres, TrackNumber, File (empty when streamed), Affinity (liked/disliked/unset), Images and DeepLink. See PlaybackState for position",
+  "base": "Tizen.Entity.Playable",
+  "dataSchema": {
+    "type": "object",
+    "required": [
+      "Artists",
+      "Genres",
+      "Images"
+    ],
+    "properties": {
+      "Artists": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Names of the performing artists in the provider's order; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Album": {
+        "type": "Tizen.Entity.Album",
+        "x-summary": true,
+        "description": "A music album with Title (from Playable), Artists, ReleaseDate, Affinity (liked/disliked/unset), TrackCount, Images and DeepLink. Pass one to Tv_Tizen.Action.Music_Play; find one with Tv_Tizen.Action.Music_SearchAlbum"
+      },
+      "RunningTime": {
+        "type": "integer",
+        "x-summary": true,
+        "description": "Total running time of the track in seconds"
+      },
+      "Genres": {
+        "type": "array",
+        "x-summary": true,
+        "description": "Musical genres of the track, such as jazz or k-pop; empty when unknown",
+        "items": {
+          "type": "string"
+        }
+      },
+      "TrackNumber": {
+        "type": "integer",
+        "x-summary": true,
+        "description": "Position of the track on its album, starting at 1"
+      },
+      "File": {
+        "type": "Tizen.Entity.File",
+        "description": "A file on a storage medium, with Path, StorageType (internal/usb/network), Size and ModifiedDate. Carried by Track.File and Content.File, returned by GenAI actions and played on its own by Tv_Tizen.Action.Music_PlayFile and Tv_Tizen.Action.Video_PlayFile"
+      },
+      "Affinity": {
+        "type": "string",
+        "x-summary": true,
+        "description": "User's like state for this track; omit when the provider cannot tell. Album.Affinity is the album's own state, not this track's. Set with Tv_Tizen.Action.Music_SetAffinity",
+        "enum": [
+          "liked",
+          "disliked",
+          "unset"
+        ]
+      },
+      "Images": {
+        "type": "array",
+        "description": "One rendition of a picture: Url, with Width and Height in pixels when known. A list of Image holds the same picture in several sizes, so the reader picks the size that fits its surface",
+        "items": {
+          "type": "Tizen.Entity.Image"
+        }
+      },
+      "DeepLink": {
+        "type": "string",
+        "description": "URI that opens this item in the provider app, as the provider issues it; not for the agent to read out"
+      },
+      "Explicit": {
+        "type": "boolean",
+        "x-summary": true,
+        "description": "True when the provider marks the track as explicit content; omit when the provider gives no such mark"
+      },
+      "Isrc": {
+        "type": "string",
+        "description": "International Standard Recording Code of the recording; an identifier for matching, not for the agent to read out"
+      },
+      "LastPlayedAt": {
+        "type": "string",
+        "x-summary": true,
+        "description": "When the user last played the track, as an RFC 3339 datetime with UTC offset; recently played lists only"
+      }
+    }
+  }
+}
